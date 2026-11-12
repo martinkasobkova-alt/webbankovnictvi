@@ -738,7 +738,7 @@ button{font-family:inherit;cursor:pointer;}
       <a href="#partnerstvi">Partnerství</a>
       <a href="#misto">Místo</a>
     </nav>
-    <a href="#registrace" class="btn btn-primary nav-cta" data-analytics="cta-nav">Mám zájem o účast</a>
+    <a href="#fotogalerie" class="btn btn-primary nav-cta" data-analytics="cta-nav">Fotogalerie</a>
     <button class="nav-toggle" id="navToggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   </div>
 </header>
@@ -1625,89 +1625,6 @@ button{font-family:inherit;cursor:pointer;}
     </div>
   </section>
 
-  <!-- ============ REGISTRACE ============ -->
-  <section class="section registration alt-bg" id="registrace">
-    <div class="container">
-      <div class="reg-wrap">
-        <div class="reg-info reveal">
-          <p class="eyebrow">Registrace</p>
-          <h2 style="font-size:clamp(26px,3.2vw,36px);margin-bottom:16px;">Mám zájem o účast</h2>
-          <p>Vyplňte krátký formulář a organizační tým konference vás bude kontaktovat s dalšími informacemi k účasti, programu a registraci.</p>
-          <div class="reg-price">
-            <span class="rp-label">Vstupné</span>
-            <span class="rp-amount">990 Kč <small>s DPH</small></span>
-            <span class="rp-note">Fakturu zašleme po registraci.</span>
-          </div>
-          <div class="reg-points">
-            <div class="reg-point">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Přístup k finalizovanému programu a materiálům
-            </div>
-            <div class="reg-point">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Networking s klíčovými hráči finančního trhu
-            </div>
-            <div class="reg-point">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Zapojení do odpoledních Policy Labs
-            </div>
-          </div>
-        </div>
-
-        <div class="reg-form reveal">
-          <form id="regForm" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="firstName">Jméno <span class="req">*</span></label>
-                <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
-              </div>
-              <div class="form-field">
-                <label for="lastName">Příjmení <span class="req">*</span></label>
-                <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="company">Společnost <span class="req">*</span></label>
-                <input type="text" id="company" name="company" autocomplete="organization" required>
-              </div>
-              <div class="form-field">
-                <label for="jobTitle">Funkce <span class="req">*</span></label>
-                <input type="text" id="jobTitle" name="jobTitle" autocomplete="organization-title" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="email">E-mail <span class="req">*</span></label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
-              </div>
-              <div class="form-field">
-                <label for="phone">Telefon</label>
-                <input type="tel" id="phone" name="phone" autocomplete="tel">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field full">
-                <label for="note">Poznámka</label>
-                <textarea id="note" name="note" rows="3"></textarea>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block" data-analytics="cta-form-submit">Odeslat zájem o účast</button>
-            <p class="form-note">Odesláním formuláře souhlasíte se zpracováním uvedených údajů za účelem organizační komunikace ke konferenci.</p>
-          </form>
-
-          <div class="form-success" id="formSuccess">
-            <div class="check">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h3>Děkujeme za váš zájem.</h3>
-            <p>Organizační tým vás bude kontaktovat s dalšími informacemi.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -1734,7 +1651,6 @@ button{font-family:inherit;cursor:pointer;}
         <span>Skleněný sál Ministerstva průmyslu a obchodu, Na Františku 32, Praha 1</span>
         <span>Vstup z ulice Řásnovka</span>
         <a href="mailto:m.sobkova@4hproduction.cz">m.sobkova@4hproduction.cz</a>
-        <a href="#registrace">Mám zájem o účast</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1798,58 +1714,6 @@ button{font-family:inherit;cursor:pointer;}
     revealEls.forEach(function(el){ io.observe(el); });
   } else {
     revealEls.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  // ---- Registration form ----
-  // Submissions are sent to a Google Apps Script Web App, which appends a row
-  // to a Google Sheet ("CFPS 2026 - Registrace zájemců") and emails a copy to
-  // m.sobkova@4hproduction.cz and redakce@bankovnictvimagazin.cz. Replace GOOGLE_SCRIPT_URL
-  // below if the endpoint is ever redeployed (Apps Script issues a new /exec URL
-  // on redeploy unless an existing deployment is updated in place).
-  var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwl066OrReJqejpVfh8TcLG3Wxx9uM5sDAOx85YH2QBW-gGfPCNJmiQnAhpZW9LN8z3/exec';
-  var form = document.getElementById('regForm');
-  var success = document.getElementById('formSuccess');
-  if(form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      if(!form.checkValidity()){
-        form.reportValidity();
-        return;
-      }
-      var submitBtn = form.querySelector('button[type=submit]');
-      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Odesílám…'; }
-
-      var data = new URLSearchParams();
-      new FormData(form).forEach(function(value, key){ data.append(key, value); });
-
-      function showSuccess(){
-        // Analytics hook point: track registration intent here, e.g.
-        // window.dataLayer && window.dataLayer.push({event:'cfps_registration_submit'});
-        form.style.display = 'none';
-        success.style.display = 'block';
-        success.setAttribute('tabindex','-1');
-        success.focus();
-      }
-
-      if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('PLACEHOLDER') !== -1){
-        // Endpoint not yet configured — fall back to showing the confirmation
-        // so the form still feels functional during setup/testing.
-        showSuccess();
-        return;
-      }
-
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        body: data.toString()
-      }).then(showSuccess).catch(function(){
-        // no-cors requests can't report real errors; still show success since
-        // the request was almost certainly delivered — but re-enable the
-        // button in case the user needs to retry.
-        showSuccess();
-      });
-    });
   }
 })();
 </script>
