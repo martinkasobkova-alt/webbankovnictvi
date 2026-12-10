@@ -719,34 +719,96 @@ button{font-family:inherit;cursor:pointer;}
   .hero h1{font-size:32px;}
 }
 </style>
+<style id="theme-2027">
+/* ===== Sjednocení se vzhledem nových stránek (tmavý podklad, zlaté akcenty, zaoblená tlačítka) ===== */
+:root{
+  --gold-soft:#f3e2a8;--line:rgba(255,255,255,.10);
+  --gray-50:#081228;--gray-100:#0e1b33;--gray-200:rgba(255,255,255,.11);--gray-300:rgba(255,255,255,.22);
+  --gray-500:#8a9ab0;--gray-600:#9fb0c8;--gray-800:#d5deeb;--gold-ink:#f3e2a8;
+}
+body{background:#050b18;color:#d5deeb;}
+h1,h2,h3,h4{color:#fff;letter-spacing:-.02em;}
+.section{padding:110px 0;}
+.section.alt-bg{background:linear-gradient(180deg,transparent,rgba(14,33,64,.55) 14%,rgba(14,33,64,.55) 86%,transparent);}
+.section-head h2{font-size:clamp(30px,4.2vw,50px);line-height:1.08;}
+.section-head p{font-size:18px;}
+.eyebrow{color:var(--cyan-300);letter-spacing:.18em;gap:10px;}
+.eyebrow::before{background:var(--cyan-300);width:26px;}
+.section-head p.eyebrow{color:var(--cyan-300);font-size:12.5px;}
+.support-box .eyebrow,.patronage-box .eyebrow{color:var(--gold);}
+.patronage-box .eyebrow::before{background:var(--gold);}
+/* tlačítka */
+.btn{border-radius:999px;padding:15px 30px;}
+.btn-primary{background:linear-gradient(120deg,var(--gold),var(--gold-soft));color:#1a1403;border-color:transparent;box-shadow:0 10px 34px rgba(227,196,107,.28);}
+.btn-primary:hover{background:linear-gradient(120deg,var(--gold-soft),var(--gold));transform:translateY(-2px);box-shadow:0 16px 44px rgba(227,196,107,.42);}
+.btn-outline{background:rgba(5,11,24,.25);}
+.btn-navy{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);}
+.btn-navy:hover{background:rgba(255,255,255,.14);border-color:#fff;}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff;}
+.nav-cta{padding:10px 20px;}
+.venue-btns .btn{padding:11px 20px;}
+/* hlavička */
+.site-header{background:rgba(5,11,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line);}
+.main-nav .nav-home{display:none;color:var(--gold);}
+@media (max-width:1260px){.main-nav .nav-home{display:block;} .site-header.nav-open .main-nav{background:#050b18;}}
+/* úvod */
+.hero{background:radial-gradient(900px 620px at 78% 30%,rgba(47,111,176,.34),transparent 70%),radial-gradient(700px 500px at 8% 100%,rgba(47,182,196,.14),transparent 70%),linear-gradient(180deg,#050b18,#081228 60%,#050b18);}
+.countdown{background:#050b18;border-color:var(--line);}
+/* karty */
+.area-card,.speaker-card,.lp,.patronage-box,.reg-price{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border-color:var(--line);box-shadow:none;border-radius:20px;}
+.area-card:hover,.speaker-card:hover{border-color:rgba(143,227,234,.45);box-shadow:0 20px 50px rgba(0,0,0,.35);}
+.lp{border-radius:16px;}
+.lp b,.venue-entry b,.venue-info .venue-name,.contact-name,.contact-link,.patronage-box p,.reg-price .rp-amount,.t-mod b{color:#fff;}
+.lp-ico,.extra-ico{background:rgba(227,196,107,.16);color:var(--gold);}
+.patronage-box{border-left:4px solid var(--gold);}
+.patronage-box .p-photo{border-color:rgba(255,255,255,.25);}
+.extra{background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:none;color:#fff;}
+.extra a,.extra-go{color:var(--cyan-300);}
+.extra-link b{color:var(--gold);}
+.facepile img,.facepile .fp-ini{border-color:#0e1b33;box-shadow:0 0 0 1px rgba(255,255,255,.18);}
+/* program */
+.t-time{color:var(--cyan-300);}
+.t-time::after{background:#081228;}
+.t-item.is-highlight .t-time::after{background:var(--gold);box-shadow:0 0 0 5px rgba(227,196,107,.16),0 0 18px rgba(227,196,107,.6);}
+.t-tag{color:var(--gold);background:rgba(227,196,107,.14);border-radius:999px;padding:5px 12px;}
+.t-person{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff;box-shadow:none;}
+.t-person.is-open{color:var(--gray-600);}
+.t-person.is-mod small{color:var(--gold);}
+/* policy labs, řečníci, podpora */
+.lab-card{background:linear-gradient(160deg,#10254a,#0a152b);border:1px solid var(--line);border-radius:20px;}
+.lab-card:hover{border-color:rgba(227,196,107,.5);}
+.speaker-photo{border-radius:0;}
+.speaker-org{color:var(--cyan-300);}
+.speaker-topic{color:var(--cyan-300);background:rgba(143,227,234,.10);border-radius:999px;padding:5px 11px;}
+.support-box{background:linear-gradient(120deg,#10254a,#0a152b);border:1px solid rgba(227,196,107,.35);border-radius:24px;}
+/* loga partnerů zůstávají na světlém podkladu, aby byla čitelná */
+.logo-slot{border:0;border-radius:14px;filter:none;opacity:1;}
+.logo-slot:hover{box-shadow:0 0 0 2px var(--gold),0 14px 34px rgba(0,0,0,.4);}
+.organizer-row{border-bottom-color:var(--line);}
+/* místo konání */
+.venue-entry{background:rgba(227,196,107,.10);border-radius:16px;}
+.venue-entry svg,.venue-hall{color:var(--gold);}
+.venue-fact svg,.contact-link svg,.reg-point svg{color:var(--cyan-300);}
+.venue-visual,.venue-map-img{border-radius:20px;}
+.venue-map-img{border-color:var(--line);}
+.map-lightbox-inner{background:#0a152b;}
+.map-lightbox-inner img{background:#0e1b33;}
+.g-item{border-radius:14px;box-shadow:none;border:1px solid var(--line);}
+/* patička */
+.site-footer{background:#050b18;border-top:1px solid var(--line);}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Přeskočit na obsah</a>
 
-<style>
-.back-bar{background:#050b18;border-bottom:1px solid rgba(227,196,107,.3);font-family:var(--font-head);font-size:14px;font-weight:700;}
-.back-bar-in{max-width:var(--container);margin:0 auto;padding:0 28px;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;}
-.back-bar a{display:inline-flex;align-items:center;gap:8px;padding:9px 0;color:#fff;transition:color .2s ease;}
-.back-bar a:hover{color:var(--gold);}
-.back-bar a.bb-next{color:var(--gold);}
-.back-bar a.bb-next:hover{color:#fff;}
-.back-bar .bb-arrow{display:inline-block;transition:transform .2s ease;}
-.back-bar a:hover .bb-arrow{transform:translateX(-4px);}
-.back-bar a.bb-next:hover .bb-arrow{transform:translateX(4px);}
-@media (max-width:640px){.back-bar a.bb-next{display:none;}}
-</style>
-<div class="back-bar">
-  <div class="back-bar-in">
-    <a href="../" data-analytics="back-all-events"><span class="bb-arrow" aria-hidden="true">&larr;</span> Všechny akce a konference časopisu Bankovnictví</a>
-    <a href="../kulaty-stul/" class="bb-next" data-analytics="bar-kulaty-stul">Připravujeme: Kulatý stůl 2027 <span class="bb-arrow" aria-hidden="true">&rarr;</span></a>
-  </div>
-</div>
 <header class="site-header" id="siteHeader">
   <div class="nav-wrap">
     <a href="#hero" class="brand" aria-label="Czech Financial Powerhouse Summit 2026 — úvod">
       <span class="brand-logo" role="img" aria-label="Czech Financial Powerhouse Summit 2026"></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Hlavní navigace">
+      <a href="../" class="nav-home">&larr; Všechny akce Bankovnictví</a>
       <a href="#fotogalerie">Fotogalerie</a>
         <a href="#o-konferenci">O konferenci</a>
       <a href="#program">Program</a>
@@ -756,7 +818,7 @@ button{font-family:inherit;cursor:pointer;}
       <a href="#partnerstvi">Partnerství</a>
       <a href="#misto">Místo</a>
     </nav>
-    <a href="../kulaty-stul/" class="btn btn-primary nav-cta" data-analytics="cta-nav-kulaty-stul">Kulatý stůl 2027</a>
+    <a href="../" class="btn btn-primary nav-cta" data-analytics="cta-nav-all-events"><span aria-hidden="true">&larr;</span> Všechny akce</a>
     <button class="nav-toggle" id="navToggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   </div>
 </header>
