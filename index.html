@@ -738,7 +738,7 @@ button{font-family:inherit;cursor:pointer;}
       <a href="#partnerstvi">Partnerství</a>
       <a href="#misto">Místo</a>
     </nav>
-    <a href="#fotogalerie" class="btn btn-primary nav-cta" data-analytics="cta-nav">Fotogalerie</a>
+    <a href="kulaty-stul/" class="btn btn-primary nav-cta" data-analytics="cta-nav-kulaty-stul">Kulatý stůl 2027</a>
     <button class="nav-toggle" id="navToggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   </div>
 </header>
@@ -856,6 +856,31 @@ button{font-family:inherit;cursor:pointer;}
     </div>
   </section>
 
+  <!-- ============ PŘIPRAVUJEME: KULATÝ STŮL ============ -->
+  <style>
+  .next-event{position:relative;overflow:hidden;background:linear-gradient(110deg,#050b18,#0e2140 55%,#12305c);border-top:1px solid rgba(227,196,107,.35);}
+  .next-event::before{content:"";position:absolute;right:-120px;top:50%;width:520px;height:520px;margin-top:-260px;border-radius:50%;border:1px solid rgba(143,227,234,.25);box-shadow:0 0 0 60px rgba(143,227,234,.04),0 0 0 130px rgba(143,227,234,.03),inset 0 0 120px rgba(47,111,176,.45);animation:nePulse 6s ease-in-out infinite;}
+  @keyframes nePulse{50%{transform:scale(1.06);}}
+  .ne-in{position:relative;max-width:var(--container);margin:0 auto;padding:44px 28px;display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;}
+  .ne-tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .ne-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);}
+  .next-event h2{color:#fff;font-size:clamp(24px,3.2vw,36px);font-weight:900;margin-bottom:8px;}
+  .next-event p{color:#c3ccdb;font-size:16px;}
+  .ne-btn{background:linear-gradient(120deg,var(--gold),#f3e2a8);color:#1a1403;border-radius:999px;padding:15px 30px;box-shadow:0 10px 34px rgba(227,196,107,.28);}
+  .ne-btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(227,196,107,.42);}
+  @media (prefers-reduced-motion:reduce){.next-event::before{animation:none;}}
+  </style>
+  <section class="next-event" aria-label="Připravujeme">
+    <div class="ne-in">
+      <div>
+        <p class="ne-tag">Připravujeme</p>
+        <h2>Evropská digitální peněženka v praxi bank</h2>
+        <p>Odborná snídaně a kulatý stůl &middot; 4. února 2027 &middot; Bratislava</p>
+      </div>
+      <a href="kulaty-stul/" class="btn ne-btn" data-analytics="cta-teaser-kulaty-stul">Více o kulatém stolu &rarr;</a>
+    </div>
+  </section>
+
   <!-- ============ COUNTDOWN ============ -->
   <section class="countdown" aria-label="Odpočet do konference">
     <div class="container">
@@ -879,77 +904,148 @@ button{font-family:inherit;cursor:pointer;}
         <p>Czech Financial Powerhouse Summit 2026 proběhl 29. září 2026 ve Skleněném sále Ministerstva průmyslu a obchodu. Děkujeme všem řečníkům, partnerům a účastníkům.</p>
       </div>
       <div class="g-grid reveal" id="galGrid">
-        <a class="g-item portrait" href="galerie/01.webp" data-i="0" data-w="1333" data-h="2000"><img src="galerie/nahledy/01.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 1" loading="lazy" width="720" height="1080"></a>
-        <a class="g-item" href="galerie/02.webp" data-i="1" data-w="2000" data-h="1333"><img src="galerie/nahledy/02.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 2" loading="lazy" width="720" height="480"></a>
-        <a class="g-item portrait" href="galerie/03.webp" data-i="2" data-w="1333" data-h="2000"><img src="galerie/nahledy/03.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 3" loading="lazy" width="720" height="1080"></a>
-        <a class="g-item" href="galerie/04.webp" data-i="3" data-w="2000" data-h="1333"><img src="galerie/nahledy/04.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 4" loading="lazy" width="720" height="480"></a>
-        <a class="g-item portrait" href="galerie/05.webp" data-i="4" data-w="1333" data-h="2000"><img src="galerie/nahledy/05.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 5" loading="lazy" width="720" height="1080"></a>
-        <a class="g-item" href="galerie/06.webp" data-i="5" data-w="2000" data-h="1333"><img src="galerie/nahledy/06.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 6" loading="lazy" width="720" height="480"></a>
-        <a class="g-item portrait" href="galerie/07.webp" data-i="6" data-w="1333" data-h="2000"><img src="galerie/nahledy/07.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 7" loading="lazy" width="720" height="1080"></a>
-        <a class="g-item" href="galerie/08.webp" data-i="7" data-w="2000" data-h="1333"><img src="galerie/nahledy/08.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 8" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/09.webp" data-i="8" data-w="2000" data-h="1333"><img src="galerie/nahledy/09.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 9" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/10.webp" data-i="9" data-w="2000" data-h="1333"><img src="galerie/nahledy/10.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 10" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/11.webp" data-i="10" data-w="2000" data-h="1333"><img src="galerie/nahledy/11.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 11" loading="lazy" width="720" height="480"></a>
-        <a class="g-item portrait" href="galerie/12.webp" data-i="11" data-w="1333" data-h="2000"><img src="galerie/nahledy/12.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 12" loading="lazy" width="720" height="1080"></a>
-        <a class="g-item" href="galerie/13.webp" data-i="12" data-w="2000" data-h="1333"><img src="galerie/nahledy/13.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 13" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/14.webp" data-i="13" data-w="2000" data-h="1333"><img src="galerie/nahledy/14.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 14" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/15.webp" data-i="14" data-w="2000" data-h="1333"><img src="galerie/nahledy/15.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 15" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/16.webp" data-i="15" data-w="2000" data-h="1333"><img src="galerie/nahledy/16.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 16" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/17.webp" data-i="16" data-w="2000" data-h="1333"><img src="galerie/nahledy/17.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 17" loading="lazy" width="720" height="480"></a>
-        <a class="g-item" href="galerie/18.webp" data-i="17" data-w="2000" data-h="1333"><img src="galerie/nahledy/18.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 18" loading="lazy" width="720" height="480"></a>
-        <a class="g-item portrait" href="galerie/19.webp" data-i="18" data-w="1333" data-h="2000"><img src="galerie/nahledy/19.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 19" loading="lazy" width="720" height="1080"></a>
-        <a class="g-item portrait" href="galerie/20.webp" data-i="19" data-w="1334" data-h="2000"><img src="galerie/nahledy/20.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 20" loading="lazy" width="720" height="1079"></a>
-        <div class="g-more" id="galMore" hidden>
-          <a class="g-item portrait" href="galerie/21.webp" data-i="20" data-w="1333" data-h="2000"><img src="galerie/nahledy/21.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 21" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item portrait" href="galerie/22.webp" data-i="21" data-w="1333" data-h="2000"><img src="galerie/nahledy/22.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 22" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item portrait" href="galerie/23.webp" data-i="22" data-w="1333" data-h="2000"><img src="galerie/nahledy/23.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 23" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item portrait" href="galerie/24.webp" data-i="23" data-w="1333" data-h="2000"><img src="galerie/nahledy/24.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 24" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item portrait" href="galerie/25.webp" data-i="24" data-w="1333" data-h="2000"><img src="galerie/nahledy/25.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 25" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/26.webp" data-i="25" data-w="2000" data-h="1333"><img src="galerie/nahledy/26.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 26" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/27.webp" data-i="26" data-w="2000" data-h="1333"><img src="galerie/nahledy/27.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 27" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/28.webp" data-i="27" data-w="1334" data-h="2000"><img src="galerie/nahledy/28.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 28" loading="lazy" width="720" height="1079"></a>
-          <a class="g-item" href="galerie/29.webp" data-i="28" data-w="2000" data-h="1333"><img src="galerie/nahledy/29.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 29" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/30.webp" data-i="29" data-w="2000" data-h="1333"><img src="galerie/nahledy/30.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 30" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/31.webp" data-i="30" data-w="2000" data-h="1333"><img src="galerie/nahledy/31.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 31" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/32.webp" data-i="31" data-w="2000" data-h="1333"><img src="galerie/nahledy/32.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 32" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/33.webp" data-i="32" data-w="2000" data-h="1333"><img src="galerie/nahledy/33.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 33" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/34.webp" data-i="33" data-w="2000" data-h="1333"><img src="galerie/nahledy/34.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 34" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/35.webp" data-i="34" data-w="2000" data-h="1333"><img src="galerie/nahledy/35.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 35" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/36.webp" data-i="35" data-w="2000" data-h="1333"><img src="galerie/nahledy/36.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 36" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/37.webp" data-i="36" data-w="2000" data-h="1333"><img src="galerie/nahledy/37.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 37" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/38.webp" data-i="37" data-w="2000" data-h="1334"><img src="galerie/nahledy/38.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 38" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/39.webp" data-i="38" data-w="1333" data-h="2000"><img src="galerie/nahledy/39.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 39" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/40.webp" data-i="39" data-w="2000" data-h="1334"><img src="galerie/nahledy/40.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 40" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/41.webp" data-i="40" data-w="1333" data-h="2000"><img src="galerie/nahledy/41.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 41" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/42.webp" data-i="41" data-w="2000" data-h="1333"><img src="galerie/nahledy/42.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 42" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/43.webp" data-i="42" data-w="2000" data-h="1333"><img src="galerie/nahledy/43.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 43" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/44.webp" data-i="43" data-w="1333" data-h="2000"><img src="galerie/nahledy/44.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 44" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/45.webp" data-i="44" data-w="2000" data-h="1333"><img src="galerie/nahledy/45.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 45" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/46.webp" data-i="45" data-w="2000" data-h="1333"><img src="galerie/nahledy/46.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 46" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/47.webp" data-i="46" data-w="2000" data-h="1333"><img src="galerie/nahledy/47.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 47" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/48.webp" data-i="47" data-w="1333" data-h="2000"><img src="galerie/nahledy/48.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 48" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/49.webp" data-i="48" data-w="2000" data-h="1333"><img src="galerie/nahledy/49.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 49" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/50.webp" data-i="49" data-w="2000" data-h="1333"><img src="galerie/nahledy/50.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 50" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/51.webp" data-i="50" data-w="2000" data-h="1333"><img src="galerie/nahledy/51.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 51" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/52.webp" data-i="51" data-w="2000" data-h="1333"><img src="galerie/nahledy/52.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 52" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/53.webp" data-i="52" data-w="2000" data-h="1333"><img src="galerie/nahledy/53.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 53" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/54.webp" data-i="53" data-w="2000" data-h="1333"><img src="galerie/nahledy/54.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 54" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/55.webp" data-i="54" data-w="2000" data-h="1333"><img src="galerie/nahledy/55.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 55" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/56.webp" data-i="55" data-w="2000" data-h="1333"><img src="galerie/nahledy/56.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 56" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/57.webp" data-i="56" data-w="2000" data-h="1333"><img src="galerie/nahledy/57.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 57" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/58.webp" data-i="57" data-w="2000" data-h="1334"><img src="galerie/nahledy/58.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 58" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/59.webp" data-i="58" data-w="2000" data-h="1333"><img src="galerie/nahledy/59.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 59" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/60.webp" data-i="59" data-w="2000" data-h="1333"><img src="galerie/nahledy/60.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 60" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/61.webp" data-i="60" data-w="2000" data-h="1333"><img src="galerie/nahledy/61.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 61" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/62.webp" data-i="61" data-w="1333" data-h="2000"><img src="galerie/nahledy/62.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 62" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/63.webp" data-i="62" data-w="2000" data-h="1333"><img src="galerie/nahledy/63.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 63" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/64.webp" data-i="63" data-w="1333" data-h="2000"><img src="galerie/nahledy/64.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 64" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/65.webp" data-i="64" data-w="2000" data-h="1334"><img src="galerie/nahledy/65.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 65" loading="lazy" width="720" height="480"></a>
-          <a class="g-item portrait" href="galerie/66.webp" data-i="65" data-w="1333" data-h="2000"><img src="galerie/nahledy/66.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 66" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item portrait" href="galerie/67.webp" data-i="66" data-w="1333" data-h="2000"><img src="galerie/nahledy/67.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 67" loading="lazy" width="720" height="1080"></a>
-          <a class="g-item" href="galerie/68.webp" data-i="67" data-w="2000" data-h="1333"><img src="galerie/nahledy/68.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 68" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/69.webp" data-i="68" data-w="2000" data-h="1333"><img src="galerie/nahledy/69.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 69" loading="lazy" width="720" height="480"></a>
-          <a class="g-item" href="galerie/70.webp" data-i="69" data-w="2000" data-h="1333"><img src="galerie/nahledy/70.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 70" loading="lazy" width="720" height="480"></a>
+        <a class="g-item portrait" href="galerie/01.webp" data-i="0" data-w="1333" data-h="2000"><img src="galerie/nahledy/01.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 1" loading="lazy" width="720" height="1080"></a>
+
+        <a class="g-item" href="galerie/02.webp" data-i="1" data-w="2000" data-h="1333"><img src="galerie/nahledy/02.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 2" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item portrait" href="galerie/03.webp" data-i="2" data-w="1333" data-h="2000"><img src="galerie/nahledy/03.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 3" loading="lazy" width="720" height="1080"></a>
+
+        <a class="g-item" href="galerie/04.webp" data-i="3" data-w="2000" data-h="1333"><img src="galerie/nahledy/04.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 4" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item portrait" href="galerie/05.webp" data-i="4" data-w="1333" data-h="2000"><img src="galerie/nahledy/05.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 5" loading="lazy" width="720" height="1080"></a>
+
+        <a class="g-item" href="galerie/06.webp" data-i="5" data-w="2000" data-h="1333"><img src="galerie/nahledy/06.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 6" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item portrait" href="galerie/07.webp" data-i="6" data-w="1333" data-h="2000"><img src="galerie/nahledy/07.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 7" loading="lazy" width="720" height="1080"></a>
+
+        <a class="g-item" href="galerie/08.webp" data-i="7" data-w="2000" data-h="1333"><img src="galerie/nahledy/08.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 8" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/09.webp" data-i="8" data-w="2000" data-h="1333"><img src="galerie/nahledy/09.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 9" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/10.webp" data-i="9" data-w="2000" data-h="1333"><img src="galerie/nahledy/10.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 10" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/11.webp" data-i="10" data-w="2000" data-h="1333"><img src="galerie/nahledy/11.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 11" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item portrait" href="galerie/12.webp" data-i="11" data-w="1333" data-h="2000"><img src="galerie/nahledy/12.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 12" loading="lazy" width="720" height="1080"></a>
+
+        <a class="g-item" href="galerie/13.webp" data-i="12" data-w="2000" data-h="1333"><img src="galerie/nahledy/13.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 13" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/14.webp" data-i="13" data-w="2000" data-h="1333"><img src="galerie/nahledy/14.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 14" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/15.webp" data-i="14" data-w="2000" data-h="1333"><img src="galerie/nahledy/15.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 15" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/16.webp" data-i="15" data-w="2000" data-h="1333"><img src="galerie/nahledy/16.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 16" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/17.webp" data-i="16" data-w="2000" data-h="1333"><img src="galerie/nahledy/17.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 17" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item" href="galerie/18.webp" data-i="17" data-w="2000" data-h="1333"><img src="galerie/nahledy/18.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 18" loading="lazy" width="720" height="480"></a>
+
+        <a class="g-item portrait" href="galerie/19.webp" data-i="18" data-w="1333" data-h="2000"><img src="galerie/nahledy/19.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 19" loading="lazy" width="720" height="1080"></a>
+
+        <a class="g-item portrait" href="galerie/20.webp" data-i="19" data-w="1334" data-h="2000"><img src="galerie/nahledy/20.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 20" loading="lazy" width="720" height="1079"></a>
+
+        <div class="g-more" id="galMore" hidden>
+
+          <a class="g-item portrait" href="galerie/21.webp" data-i="20" data-w="1333" data-h="2000"><img src="galerie/nahledy/21.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 21" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item portrait" href="galerie/22.webp" data-i="21" data-w="1333" data-h="2000"><img src="galerie/nahledy/22.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 22" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item portrait" href="galerie/23.webp" data-i="22" data-w="1333" data-h="2000"><img src="galerie/nahledy/23.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 23" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item portrait" href="galerie/24.webp" data-i="23" data-w="1333" data-h="2000"><img src="galerie/nahledy/24.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 24" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item portrait" href="galerie/25.webp" data-i="24" data-w="1333" data-h="2000"><img src="galerie/nahledy/25.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 25" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/26.webp" data-i="25" data-w="2000" data-h="1333"><img src="galerie/nahledy/26.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 26" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/27.webp" data-i="26" data-w="2000" data-h="1333"><img src="galerie/nahledy/27.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 27" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/28.webp" data-i="27" data-w="1334" data-h="2000"><img src="galerie/nahledy/28.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 28" loading="lazy" width="720" height="1079"></a>
+
+          <a class="g-item" href="galerie/29.webp" data-i="28" data-w="2000" data-h="1333"><img src="galerie/nahledy/29.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 29" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/30.webp" data-i="29" data-w="2000" data-h="1333"><img src="galerie/nahledy/30.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 30" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/31.webp" data-i="30" data-w="2000" data-h="1333"><img src="galerie/nahledy/31.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 31" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/32.webp" data-i="31" data-w="2000" data-h="1333"><img src="galerie/nahledy/32.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 32" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/33.webp" data-i="32" data-w="2000" data-h="1333"><img src="galerie/nahledy/33.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 33" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/34.webp" data-i="33" data-w="2000" data-h="1333"><img src="galerie/nahledy/34.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 34" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/35.webp" data-i="34" data-w="2000" data-h="1333"><img src="galerie/nahledy/35.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 35" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/36.webp" data-i="35" data-w="2000" data-h="1333"><img src="galerie/nahledy/36.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 36" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/37.webp" data-i="36" data-w="2000" data-h="1333"><img src="galerie/nahledy/37.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 37" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/38.webp" data-i="37" data-w="2000" data-h="1334"><img src="galerie/nahledy/38.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 38" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/39.webp" data-i="38" data-w="1333" data-h="2000"><img src="galerie/nahledy/39.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 39" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/40.webp" data-i="39" data-w="2000" data-h="1334"><img src="galerie/nahledy/40.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 40" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/41.webp" data-i="40" data-w="1333" data-h="2000"><img src="galerie/nahledy/41.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 41" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/42.webp" data-i="41" data-w="2000" data-h="1333"><img src="galerie/nahledy/42.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 42" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/43.webp" data-i="42" data-w="2000" data-h="1333"><img src="galerie/nahledy/43.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 43" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/44.webp" data-i="43" data-w="1333" data-h="2000"><img src="galerie/nahledy/44.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 44" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/45.webp" data-i="44" data-w="2000" data-h="1333"><img src="galerie/nahledy/45.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 45" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/46.webp" data-i="45" data-w="2000" data-h="1333"><img src="galerie/nahledy/46.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 46" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/47.webp" data-i="46" data-w="2000" data-h="1333"><img src="galerie/nahledy/47.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 47" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/48.webp" data-i="47" data-w="1333" data-h="2000"><img src="galerie/nahledy/48.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 48" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/49.webp" data-i="48" data-w="2000" data-h="1333"><img src="galerie/nahledy/49.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 49" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/50.webp" data-i="49" data-w="2000" data-h="1333"><img src="galerie/nahledy/50.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 50" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/51.webp" data-i="50" data-w="2000" data-h="1333"><img src="galerie/nahledy/51.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 51" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/52.webp" data-i="51" data-w="2000" data-h="1333"><img src="galerie/nahledy/52.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 52" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/53.webp" data-i="52" data-w="2000" data-h="1333"><img src="galerie/nahledy/53.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 53" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/54.webp" data-i="53" data-w="2000" data-h="1333"><img src="galerie/nahledy/54.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 54" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/55.webp" data-i="54" data-w="2000" data-h="1333"><img src="galerie/nahledy/55.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 55" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/56.webp" data-i="55" data-w="2000" data-h="1333"><img src="galerie/nahledy/56.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 56" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/57.webp" data-i="56" data-w="2000" data-h="1333"><img src="galerie/nahledy/57.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 57" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/58.webp" data-i="57" data-w="2000" data-h="1334"><img src="galerie/nahledy/58.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 58" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/59.webp" data-i="58" data-w="2000" data-h="1333"><img src="galerie/nahledy/59.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 59" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/60.webp" data-i="59" data-w="2000" data-h="1333"><img src="galerie/nahledy/60.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 60" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/61.webp" data-i="60" data-w="2000" data-h="1333"><img src="galerie/nahledy/61.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 61" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/62.webp" data-i="61" data-w="1333" data-h="2000"><img src="galerie/nahledy/62.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 62" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/63.webp" data-i="62" data-w="2000" data-h="1333"><img src="galerie/nahledy/63.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 63" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/64.webp" data-i="63" data-w="1333" data-h="2000"><img src="galerie/nahledy/64.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 64" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/65.webp" data-i="64" data-w="2000" data-h="1334"><img src="galerie/nahledy/65.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 65" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item portrait" href="galerie/66.webp" data-i="65" data-w="1333" data-h="2000"><img src="galerie/nahledy/66.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 66" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item portrait" href="galerie/67.webp" data-i="66" data-w="1333" data-h="2000"><img src="galerie/nahledy/67.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 67" loading="lazy" width="720" height="1080"></a>
+
+          <a class="g-item" href="galerie/68.webp" data-i="67" data-w="2000" data-h="1333"><img src="galerie/nahledy/68.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 68" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/69.webp" data-i="68" data-w="2000" data-h="1333"><img src="galerie/nahledy/69.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 69" loading="lazy" width="720" height="480"></a>
+
+          <a class="g-item" href="galerie/70.webp" data-i="69" data-w="2000" data-h="1333"><img src="galerie/nahledy/70.webp" alt="Czech Financial Powerhouse Summit 2026, fotografie 70" loading="lazy" width="720" height="480"></a>
+
         </div>
       </div>
       <div class="g-actions"><button type="button" class="btn btn-navy" id="galMoreBtn">Zobrazit všech 70 fotografií</button></div>
