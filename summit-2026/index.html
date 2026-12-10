@@ -723,6 +723,24 @@ button{font-family:inherit;cursor:pointer;}
 <body>
 <a href="#main" class="skip-link">Přeskočit na obsah</a>
 
+<style>
+.back-bar{background:#050b18;border-bottom:1px solid rgba(227,196,107,.3);font-family:var(--font-head);font-size:14px;font-weight:700;}
+.back-bar-in{max-width:var(--container);margin:0 auto;padding:0 28px;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;}
+.back-bar a{display:inline-flex;align-items:center;gap:8px;padding:9px 0;color:#fff;transition:color .2s ease;}
+.back-bar a:hover{color:var(--gold);}
+.back-bar a.bb-next{color:var(--gold);}
+.back-bar a.bb-next:hover{color:#fff;}
+.back-bar .bb-arrow{display:inline-block;transition:transform .2s ease;}
+.back-bar a:hover .bb-arrow{transform:translateX(-4px);}
+.back-bar a.bb-next:hover .bb-arrow{transform:translateX(4px);}
+@media (max-width:640px){.back-bar a.bb-next{display:none;}}
+</style>
+<div class="back-bar">
+  <div class="back-bar-in">
+    <a href="../" data-analytics="back-all-events"><span class="bb-arrow" aria-hidden="true">&larr;</span> Všechny akce a konference časopisu Bankovnictví</a>
+    <a href="../kulaty-stul/" class="bb-next" data-analytics="bar-kulaty-stul">Připravujeme: Kulatý stůl 2027 <span class="bb-arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
 <header class="site-header" id="siteHeader">
   <div class="nav-wrap">
     <a href="#hero" class="brand" aria-label="Czech Financial Powerhouse Summit 2026 — úvod">
