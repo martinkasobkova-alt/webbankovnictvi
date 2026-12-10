@@ -193,7 +193,17 @@ a.ev.now:hover{border-color:var(--gold);}
 .nums div{background:#0a1730;padding:24px 22px;}
 .nums b{display:block;font-family:var(--font-head);font-weight:900;font-size:clamp(24px,2.8vw,34px);color:#fff;line-height:1.1;}
 .nums span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
-.recap .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+.stack{display:flex;flex-direction:column;}
+#kulaty-stul{order:1;} #summit{order:2;} #akce{order:3;} #kontakt{order:4;}
+.stack.summit-first #summit{order:1;} .stack.summit-first #kulaty-stul{order:2;}
+.upcoming{overflow:hidden;background:radial-gradient(900px 520px at 80% 30%,rgba(227,196,107,.10),transparent 70%);}
+.eyebrow.gold{color:var(--gold);} .eyebrow.gold::before{background:var(--gold);}
+.upcoming .nums div{background:#0c1830;}
+.upcoming .nums b{font-size:clamp(20px,2.2vw,29px);white-space:nowrap;}
+.row.chips{animation-duration:55s;gap:12px;}
+.row.chips span{flex:0 0 auto;font-family:var(--font-head);font-weight:700;font-size:clamp(15px,1.5vw,20px);color:#dbe6f5;padding:16px 26px;border-radius:999px;border:1px solid rgba(227,196,107,.35);background:rgba(255,255,255,.03);white-space:nowrap;}
+.row.chips span::before{content:"\2726";color:var(--gold);margin-right:12px;}
+.recap .cta-row,.upcoming .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
 @media (max-width:900px){.recap-grid{grid-template-columns:1fr;gap:36px;}}
 .strip{margin-top:70px;display:grid;gap:14px;}
 .row{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite;}
@@ -310,6 +320,31 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
     </div>
   </div>
 
+  <div class="stack" id="stack">
+
+  <section class="sec upcoming" id="kulaty-stul">
+    <div class="container recap-grid">
+      <div>
+        <p class="eyebrow gold reveal">Připravujeme</p>
+        <h2 class="reveal">Evropská digitální peněženka v praxi bank</h2>
+        <p class="lead reveal">Odborná snídaně a moderovaný kulatý stůl pro zástupce slovenských bank. Komorní setkání lidí, kteří rozhodují o digitální identitě, technologiích a bankovních procesech.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-gold" href="kulaty-stul/">Více o kulatém stolu</a>
+          <a class="btn btn-ghost" href="kulaty-stul/#program">Program setkání</a>
+        </div>
+      </div>
+      <div class="nums reveal">
+        <div><b>4. 2. 2027</b><span>Plánovaný termín</span></div>
+        <div><b>Bratislava</b><span>Místo</span></div>
+        <div><b>8:30–11:00</b><span>Snídaně a diskuse</span></div>
+        <div><b>10–15</b><span>Hostů u stolu</span></div>
+      </div>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <div class="row chips" id="rowT"></div>
+    </div>
+  </section>
+
   <section class="sec" id="akce">
     <div class="container">
       <p class="eyebrow reveal">Kalendář akcí</p>
@@ -373,6 +408,8 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
     </div>
   </section>
 
+  </div>
+
 </main>
 
 <footer>
@@ -409,6 +446,17 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
     document.getElementById(id).innerHTML = h + h;
   }
   fill("rowA", 1, 12); fill("rowB", 13, 24);
+  var topics = ["Regulace a eIDAS 2.0", "Klientský onboarding", "Ověřené atributy", "Elektronické podpisy", "Ekonomika implementace", "Kybernetická bezpečnost", "Nové obchodní příležitosti"];
+  var th = topics.map(function(t){ return "<span>" + t + "</span>"; }).join("");
+  document.getElementById("rowT").innerHTML = th + th + th + th;
+
+  // pod úvodem se jako první zobrazí akce, nad jejíž polovinou má návštěvník myš
+  var stack = document.getElementById("stack");
+  function prefer(summit){ return function(e){
+    if (e.pointerType === "mouse" && window.scrollY < window.innerHeight * 0.3) stack.classList.toggle("summit-first", summit);
+  }; }
+  document.querySelector(".p-past").addEventListener("pointerenter", prefer(true));
+  document.querySelector(".p-next").addEventListener("pointerenter", prefer(false));
 
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduce) {
