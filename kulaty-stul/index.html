@@ -50,6 +50,9 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;font-weight:800;letter-sp
 .mark{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.02em;}
 .mark i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);position:relative;flex-shrink:0;}
 .mark i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);}
+.mark{gap:0;flex-direction:column;align-items:flex-start;}
+.mark img{height:22px;width:auto;display:block;}
+.mark small{margin-top:6px;}
 .mark small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;}
 .top nav{display:flex;align-items:center;gap:26px;font-family:var(--font-head);font-weight:600;font-size:14.5px;color:#c3ccdb;}
 .top nav a:hover{color:#fff;}
@@ -251,8 +254,8 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
 <header class="top" id="top">
   <div class="top-in">
     <a href="#uvod" class="mark" aria-label="Kulatý stůl Bankovnictví — úvod">
-      <i aria-hidden="true"></i>
-      <span>Bankovnictví<small>Kulatý stůl 2027</small></span>
+      <img src="../img/bankovnictvi-logo-bile.png" width="704" height="106" alt="Bankovnictví">
+      <small>Kulatý stůl 2027</small>
     </a>
     <nav aria-label="Hlavní navigace">
       <a href="#o-akci">O setkání</a>
@@ -393,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
       <p class="eyebrow reveal">Spolupráce</p>
       <h2 class="reveal">Setkání připravují</h2>
       <div class="partners">
-        <div class="partner reveal"><b>Bankovnictví</b><span>Odborný časopis a pořadatel setkání, 4H production</span></div>
+        <div class="partner reveal"><b><img src="../img/bankovnictvi-logo-bile.png" width="704" height="106" alt="Bankovnictví" style="height:34px;width:auto;display:block;margin:4px 0 12px;"></b><span>Odborný časopis a pořadatel setkání, 4H production</span></div>
         <div class="partner reveal" style="--d:.08s"><b>I.CA</b><span>První certifikační autorita</span></div>
         <div class="partner reveal" style="--d:.16s"><b>DTCA</b><span>Partner setkání na Slovensku</span></div>
       </div>
