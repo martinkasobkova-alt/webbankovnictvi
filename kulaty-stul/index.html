@@ -115,6 +115,17 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;font-weight:800;letter-sp
 .facts dt{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
 .facts dd{font-family:var(--font-head);font-weight:800;font-size:clamp(18px,1.9vw,23px);color:#fff;white-space:nowrap;}
 .facts dd small{display:block;font-family:var(--font-body);font-weight:500;font-size:12.5px;color:var(--gold-soft);margin-top:2px;}
+.hero-cd{margin-bottom:34px;opacity:0;animation:fade 1s .8s ease forwards;}
+.hero-cd-l{display:block;font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px;}
+.hero-cd .cd{margin:0;justify-content:flex-start;gap:10px;}
+.hero-cd .cd div{text-align:center;min-width:84px;padding:14px 8px 11px;border-radius:14px;background:rgba(5,11,24,.55);}
+.hero-cd .cd b{font-size:clamp(26px,2.8vw,38px);}
+.hero-cd .cd small{margin-top:7px;font-size:10px;}
+@media (min-width:1101px){
+  .hero-cd{position:absolute;left:76%;top:112px;transform:translateX(-50%);margin:0;text-align:center;}
+  .hero-cd .cd{justify-content:center;}
+}
+@media (max-width:520px){.hero-cd .cd div{min-width:0;flex:1;}}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade 1s .85s ease forwards;}
 .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;}
 .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite;}
@@ -288,6 +299,15 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
           <div><dt>Místo</dt><dd>Bratislava</dd></div>
           <div><dt>Formát</dt><dd>10–15 hostů</dd></div>
         </dl>
+        <div class="hero-cd" id="cd">
+          <span class="hero-cd-l">Do setkání zbývá</span>
+          <div class="cd">
+            <div><b id="cdD">–</b><small>Dny</small></div>
+            <div><b id="cdH">–</b><small>Hodiny</small></div>
+            <div><b id="cdM">–</b><small>Minuty</small></div>
+            <div><b id="cdS">–</b><small>Sekundy</small></div>
+          </div>
+        </div>
         <div class="cta-row">
           <a href="#ucast" class="btn btn-gold">Mám zájem o účast</a>
           <a href="#program" class="btn btn-ghost">Program setkání</a>
@@ -381,13 +401,6 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
 
   <section class="final" id="ucast">
     <div class="container">
-      <p class="eyebrow reveal" id="cdLabel">Do setkání zbývá</p>
-      <div class="cd reveal" id="cd">
-        <div><b id="cdD">–</b><small>Dny</small></div>
-        <div><b id="cdH">–</b><small>Hodiny</small></div>
-        <div><b id="cdM">–</b><small>Minuty</small></div>
-        <div><b id="cdS">–</b><small>Sekundy</small></div>
-      </div>
       <h2 class="reveal">Chcete u stolu sedět i vy?</h2>
       <p class="reveal">Účast je na pozvání a počet míst je omezený. Napište nám a ozveme se vám s podrobnostmi.</p>
       <a class="btn btn-gold reveal" href="mailto:m.sobkova@4hproduction.cz?subject=Kulat%C3%BD%20st%C5%AFl%20Evropsk%C3%A1%20digit%C3%A1ln%C3%AD%20pen%C4%9B%C5%BEenka%20%E2%80%93%20z%C3%A1jem%20o%20%C3%BA%C4%8Dast">Mám zájem o účast</a>
@@ -453,7 +466,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
   var ids = ["cdD","cdH","cdM","cdS"].map(function(i){ return document.getElementById(i); });
   function tick(){
     var d = target - Date.now();
-    if (d <= 0) { document.getElementById("cd").hidden = true; document.getElementById("cdLabel").textContent = "Setkání proběhlo 4. února 2027"; return; }
+    if (d <= 0) { document.getElementById("cd").hidden = true; return; }
     var s = Math.floor(d / 1000);
     var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
     ids.forEach(function(el, i){ el.textContent = i ? String(v[i]).padStart(2, "0") : v[i]; });
