@@ -49,15 +49,29 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;font-weight:800;letter-sp
 @media (max-width:760px){.top nav a:not(.btn){display:none;}}
 
 /* split hero */
-.split{display:flex;min-height:100vh;min-height:100svh;}
+.split{display:flex;min-height:100vh;min-height:max(100svh,840px);}
 .panel{position:relative;flex:1 1 0;display:flex;align-items:flex-end;padding:110px clamp(24px,4.5vw,72px) clamp(40px,7vh,84px);overflow:hidden;isolation:isolate;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);}
 @media (hover:hover) and (min-width:901px){.split:hover .panel{flex-grow:.82;}.split .panel:hover{flex-grow:1.25;}}
 .panel+.panel{border-left:1px solid rgba(227,196,107,.35);}
 .panel-bg{position:absolute;inset:0;z-index:-2;}
 .p-next .panel-bg{background:radial-gradient(700px 560px at 62% 34%,rgba(47,111,176,.42),transparent 70%),linear-gradient(180deg,#050b18,#0a1a36 60%,#050b18);}
 .p-next canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
-.p-past video,.p-past .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.4s ease;}
-.p-past:hover video{transform:scale(1.1);}
+.p-past>video,.p-past .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.4s ease;}
+.p-past:hover>video{transform:scale(1.1);}
+@media (min-width:901px){.p-past>video{filter:blur(7px) brightness(.62);transform:scale(1.1);}.p-past:hover>video{transform:scale(1.16);}}
+/* video ze summitu v rámečku: protějšek karty peněženky */
+.reel{position:absolute;left:50%;top:31%;width:min(210px,23vh);aspect-ratio:4/5;transform:translate(-50%,-50%);z-index:0;perspective:900px;opacity:0;animation:fade 1.2s ease forwards;animation-delay:calc(.9s + var(--intro,0s));}
+.reel-card{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;border:1px solid rgba(243,214,120,.6);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(227,196,107,.25);transform:rotateX(calc(6deg + var(--ry,0deg))) rotateY(calc(12deg + var(--rx,0deg)));transition:transform .2s ease-out;animation:floaty 6s ease-in-out -3s infinite;}
+.reel-card video{width:100%;height:100%;object-fit:cover;display:block;}
+.reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,11,24,.85));}
+.reel-rec{position:absolute;left:12px;bottom:11px;z-index:1;display:flex;align-items:center;gap:7px;font-family:var(--font-head);font-weight:700;font-size:11.5px;letter-spacing:.06em;color:#fff;}
+.reel-rec::before{content:"";width:0;height:0;border-left:9px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent;}
+.r-attr{position:absolute;font-family:var(--font-head);font-weight:700;font-size:12px;color:#fff;padding:7px 13px;border-radius:999px;background:rgba(10,21,43,.88);border:1px solid rgba(143,227,234,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);animation:floaty 5s ease-in-out infinite;white-space:nowrap;}
+.r-attr::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle;}
+.r-attr.r1{right:-74px;top:-16px;animation-delay:-1s;}
+.r-attr.r2{left:-82px;top:38%;animation-delay:-2.5s;}
+.r-attr.r3{right:-58px;bottom:-18px;animation-delay:-4s;}
+@media (max-width:900px){.reel{display:none;}}
 .p-past::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,11,24,.55) 0%,rgba(5,11,24,.25) 34%,rgba(5,11,24,.9) 82%,#050b18 100%);}
 .panel-in{max-width:560px;width:100%;}
 .wallet{position:absolute;left:56%;top:30%;width:240px;margin:-78px 0 0 -120px;z-index:-1;perspective:900px;opacity:0;animation:fade 1.2s .9s ease forwards;}
@@ -275,6 +289,15 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
 
       <a class="panel p-past" href="summit-2026/" aria-label="Proběhlo: Czech Financial Powerhouse Summit 2026">
         <video autoplay muted loop playsinline poster="video/smycka_poster.jpg" aria-hidden="true"><source src="video/cfps2026_smycka.mp4" type="video/mp4"></video>
+        <div class="reel" id="reel" aria-hidden="true">
+          <div class="reel-card">
+            <video autoplay muted loop playsinline poster="video/smycka_poster.jpg"><source src="video/cfps2026_smycka.mp4" type="video/mp4"></video>
+            <span class="reel-rec">Video z konference</span>
+          </div>
+          <span class="r-attr r1">70 fotografií</span>
+          <span class="r-attr r2">Program</span>
+          <span class="r-attr r3">Řečníci</span>
+        </div>
         <div class="panel-in">
           <p class="tag tag-past rise" style="--d:.15s"><b></b>Proběhlo</p>
           <img class="logo rise" style="--d:.25s" src="img/summit-logo.webp" width="800" height="275" alt="Czech Financial Powerhouse Summit 2026">
@@ -476,7 +499,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
   var wallet = document.getElementById("wallet");
   window.addEventListener("pointermove", function(e){
     tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
-    if (!reduce) { wallet.style.setProperty("--rx", (tx * 22).toFixed(1) + "deg"); wallet.style.setProperty("--ry", (-ty * 16).toFixed(1) + "deg"); }
+    if (!reduce) {
+      [wallet, document.getElementById("reel")].forEach(function(el){ el.style.setProperty("--rx", (tx * 22).toFixed(1) + "deg"); el.style.setProperty("--ry", (-ty * 16).toFixed(1) + "deg"); });
+    }
   }, { passive: true });
   for (var q = 0; q < 4; q++) spawn();
   requestAnimationFrame(draw);
