@@ -71,6 +71,31 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;font-weight:800;letter-sp
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:-1;background:linear-gradient(180deg,transparent,var(--bg));}
 .hero .container{width:100%;}
 .hero-copy{max-width:720px;}
+.wallet{position:absolute;left:76%;top:50%;width:270px;margin:-86px 0 0 -135px;z-index:-1;perspective:900px;opacity:0;animation:fade 1.2s .9s ease forwards;}
+.w-card{position:relative;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(20,44,82,.92),rgba(8,18,40,.92));border:1px solid rgba(243,214,120,.55);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 60px rgba(227,196,107,.25),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(6px);transform:rotateX(calc(8deg + var(--ry,0deg))) rotateY(calc(-14deg + var(--rx,0deg)));transition:transform .2s ease-out;animation:floaty 6s ease-in-out infinite;overflow:hidden;}
+.w-card::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(20deg);animation:glint 5s ease-in-out infinite;}
+@keyframes floaty{50%{translate:0 -10px;}}
+@keyframes glint{0%,55%{left:-60%;}100%{left:130%;}}
+.w-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.w-eu{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(243,214,120,.45));}
+.w-top b{display:block;font-family:var(--font-head);font-weight:800;font-size:14.5px;color:#fff;line-height:1.2;}
+.w-top span{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--gold-soft);}
+.w-mid{display:flex;gap:12px;align-items:center;margin-bottom:16px;}
+.w-face{width:46px;height:56px;border-radius:8px;flex-shrink:0;background:radial-gradient(circle at 50% 36%,#8fe3ea 0 9px,transparent 10px),radial-gradient(ellipse at 50% 100%,#8fe3ea 0 20px,transparent 21px),rgba(143,227,234,.14);border:1px solid rgba(143,227,234,.4);}
+.w-lines{flex:1;display:grid;gap:8px;}
+.w-lines u{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.22);}
+.w-lines u:nth-child(2){width:72%;}
+.w-lines u:nth-child(3){width:48%;background:rgba(243,214,120,.5);}
+.w-bot{display:flex;align-items:center;justify-content:space-between;}
+.w-ok{font-family:var(--font-head);font-weight:700;font-size:12px;color:#06281a;background:#7ee2b0;padding:5px 11px;border-radius:999px;}
+.w-chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#f3e2a8,#c9a544);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);}
+.w-attr{position:absolute;font-family:var(--font-head);font-weight:700;font-size:12px;color:#fff;padding:7px 13px;border-radius:999px;background:rgba(10,21,43,.85);border:1px solid rgba(143,227,234,.5);box-shadow:0 8px 24px rgba(0,0,0,.4);animation:floaty 5s ease-in-out infinite;white-space:nowrap;}
+.w-attr::before{content:"\2713";color:#7ee2b0;margin-right:6px;}
+.w-attr.a1{left:-64px;top:-34px;animation-delay:-1s;}
+.w-attr.a2{right:-58px;top:44px;animation-delay:-2.5s;}
+.w-attr.a3{left:-34px;bottom:-40px;animation-delay:-4s;}
+@media (max-width:1100px){.wallet{display:none;}}
+
 .tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border:1px solid rgba(227,196,107,.4);border-radius:999px;background:rgba(227,196,107,.08);font-family:var(--font-head);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:28px;}
 .tag b{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(227,196,107,.7);animation:ping 2.2s infinite;}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(227,196,107,.7);}80%,100%{box-shadow:0 0 0 12px rgba(227,196,107,0);}}
@@ -100,7 +125,7 @@ h1,h2,h3{font-family:var(--font-head);line-height:1.08;font-weight:800;letter-sp
   .facts div{padding:0 18px;}
   .facts div:nth-child(odd){padding-left:0;border-left:0;}
   .scroll-hint{display:none;}
-  #orb{opacity:.45;}
+  #orb{opacity:.6;}
 }
 
 /* ---------- marquee ---------- */
@@ -232,6 +257,22 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
 
   <section class="hero" id="uvod">
     <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="wallet" id="wallet" aria-hidden="true">
+      <div class="w-card">
+        <div class="w-top">
+          <svg viewBox="-20 -20 40 40" class="w-eu"><defs><polygon id="st" points="0.00,-2.60 0.62,-0.85 2.47,-0.80 1.00,0.32 1.53,2.10 0.00,1.05 -1.53,2.10 -1.00,0.32 -2.47,-0.80 -0.62,-0.85"/></defs><circle r="19.5" fill="#12349a"/><g fill="#f3d678"><use href="#st" transform="rotate(0) translate(0,-15) rotate(0)"/><use href="#st" transform="rotate(30) translate(0,-15) rotate(-30)"/><use href="#st" transform="rotate(60) translate(0,-15) rotate(-60)"/><use href="#st" transform="rotate(90) translate(0,-15) rotate(-90)"/><use href="#st" transform="rotate(120) translate(0,-15) rotate(-120)"/><use href="#st" transform="rotate(150) translate(0,-15) rotate(-150)"/><use href="#st" transform="rotate(180) translate(0,-15) rotate(-180)"/><use href="#st" transform="rotate(210) translate(0,-15) rotate(-210)"/><use href="#st" transform="rotate(240) translate(0,-15) rotate(-240)"/><use href="#st" transform="rotate(270) translate(0,-15) rotate(-270)"/><use href="#st" transform="rotate(300) translate(0,-15) rotate(-300)"/><use href="#st" transform="rotate(330) translate(0,-15) rotate(-330)"/></g></svg>
+          <div><b>EU Digital Identity</b><span>Wallet &middot; eIDAS 2.0</span></div>
+        </div>
+        <div class="w-mid">
+          <i class="w-face"></i>
+          <div class="w-lines"><u></u><u></u><u></u></div>
+        </div>
+        <div class="w-bot"><span class="w-ok">&#10003; Ověřeno</span><span class="w-chip"></span></div>
+      </div>
+      <span class="w-attr a1">Totožnost</span>
+      <span class="w-attr a2">Podpis</span>
+      <span class="w-attr a3">Věk 18+</span>
+    </div>
     <div class="container">
       <div class="hero-copy">
         <p class="tag"><b></b>Odborná snídaně &middot; kulatý stůl</p>
@@ -423,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
   // ---------- hero canvas: a round table of connected identities ----------
   var cv = document.getElementById("orb"), cx = cv.getContext("2d");
   var W = 0, H = 0, dpr = 1, mx = 0, my = 0, tx = 0, ty = 0;
-  var SEATS = 14, stars = [], pulses = [], visible = true;
+  var SEATS = 12, stars = [], pulses = [], visible = true;
   function size(){
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
@@ -454,8 +495,8 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
     cx.globalAlpha = 1;
 
     var wide = W > 900;
-    var ox = (wide ? W * 0.76 : W * 0.5) + mx * 34;
-    var oy = (wide ? H * 0.5 : H * 0.3) + my * 24;
+    var ox = (wide ? W * 0.76 : W * 0.5) + mx * 10;
+    var oy = (wide ? H * 0.5 : H * 0.3) + my * 8;
     var R = Math.min(wide ? W * 0.25 : W * 0.44, H * 0.4);
     var tilt = 0.42 + my * 0.05, rot = t * 0.14;
 
@@ -504,15 +545,19 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
       cx.fillStyle = pg; cx.beginPath(); cx.arc(px, py, 14, 0, 6.283); cx.fill();
     }
     // seat nodes, far ones first
-    pts.map(function(q, n){ q.n = n; return q; }).sort(function(a, b){ return a.d - b.d; }).forEach(function(q){
-      var r = 4 + q.d * 7, gold = q.n % 3 === 0, col = gold ? "227,196,107" : "143,227,234";
-      var ng = cx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 4);
-      ng.addColorStop(0, "rgba(" + col + "," + (0.35 + q.d * 0.3) + ")"); ng.addColorStop(1, "rgba(" + col + ",0)");
-      cx.fillStyle = ng; cx.beginPath(); cx.arc(q.x, q.y, r * 4, 0, 6.283); cx.fill();
-      cx.fillStyle = "#0a152b"; cx.strokeStyle = "rgba(" + col + "," + (0.55 + q.d * 0.45) + ")"; cx.lineWidth = 1.6;
-      cx.beginPath(); cx.arc(q.x, q.y, r, 0, 6.283); cx.fill(); cx.stroke();
-      cx.fillStyle = "rgba(" + col + "," + (0.6 + q.d * 0.4) + ")";
-      cx.beginPath(); cx.arc(q.x, q.y, r * 0.38, 0, 6.283); cx.fill();
+    pts.slice().sort(function(a, b){ return a.d - b.d; }).forEach(function(q){
+      // dvanáct zlatých hvězd: kruh hostů u stolu a zároveň odkaz na Evropskou unii
+      var r = 6 + q.d * 9, col = "227,196,107";
+      var ng = cx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 3.2);
+      ng.addColorStop(0, "rgba(" + col + "," + (0.30 + q.d * 0.3) + ")"); ng.addColorStop(1, "rgba(" + col + ",0)");
+      cx.fillStyle = ng; cx.beginPath(); cx.arc(q.x, q.y, r * 3.2, 0, 6.283); cx.fill();
+      cx.fillStyle = "rgba(243,214,120," + (0.6 + q.d * 0.4) + ")";
+      cx.beginPath();
+      for (var v = 0; v < 10; v++) {
+        var sr = v % 2 ? r * 0.42 : r, sa = -1.5708 + v * 0.62832;
+        cx[v ? "lineTo" : "moveTo"](q.x + Math.cos(sa) * sr, q.y + Math.sin(sa) * sr);
+      }
+      cx.closePath(); cx.fill();
     });
     // core
     var pr = R * 0.13 * (1 + 0.06 * Math.sin(t * 2));
@@ -524,7 +569,11 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
   }
   size();
   window.addEventListener("resize", size);
-  window.addEventListener("pointermove", function(e){ tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
+  var wallet = document.getElementById("wallet");
+  window.addEventListener("pointermove", function(e){
+    tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
+    if (!reduce) { wallet.style.setProperty("--rx", (tx * 22).toFixed(1) + "deg"); wallet.style.setProperty("--ry", (-ty * 16).toFixed(1) + "deg"); }
+  }, { passive: true });
   if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(cv);
   for (var q = 0; q < 4; q++) spawn();
   requestAnimationFrame(draw);

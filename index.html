@@ -314,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
 
   // round table animation in the "Připravujeme" panel
   var cv = document.getElementById("orb"), cx = cv.getContext("2d");
-  var W = 0, H = 0, SEATS = 14, pulses = [], stars = [], mx = 0, my = 0, tx = 0, ty = 0;
+  var W = 0, H = 0, SEATS = 12, pulses = [], stars = [], mx = 0, my = 0, tx = 0, ty = 0;
   function size(){
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
@@ -369,13 +369,18 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-s
       cx.fillStyle = pg; cx.beginPath(); cx.arc(px, py, 14, 0, 6.283); cx.fill();
     }
     pts.slice().sort(function(a, b){ return a.d - b.d; }).forEach(function(q){
-      var r = 3.5 + q.d * 6, col = q.n % 3 === 0 ? "227,196,107" : "143,227,234";
-      var ng = cx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 4);
-      ng.addColorStop(0, "rgba(" + col + "," + (0.35 + q.d * 0.3) + ")"); ng.addColorStop(1, "rgba(" + col + ",0)");
-      cx.fillStyle = ng; cx.beginPath(); cx.arc(q.x, q.y, r * 4, 0, 6.283); cx.fill();
-      cx.fillStyle = "#0a152b"; cx.strokeStyle = "rgba(" + col + "," + (0.55 + q.d * 0.45) + ")"; cx.lineWidth = 1.6;
-      cx.beginPath(); cx.arc(q.x, q.y, r, 0, 6.283); cx.fill(); cx.stroke();
-      cx.fillStyle = "rgba(" + col + "," + (0.6 + q.d * 0.4) + ")"; cx.beginPath(); cx.arc(q.x, q.y, r * 0.38, 0, 6.283); cx.fill();
+      // dvanáct zlatých hvězd: kruh hostů u stolu a zároveň odkaz na Evropskou unii
+      var r = 6 + q.d * 9, col = "227,196,107";
+      var ng = cx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 3.2);
+      ng.addColorStop(0, "rgba(" + col + "," + (0.30 + q.d * 0.3) + ")"); ng.addColorStop(1, "rgba(" + col + ",0)");
+      cx.fillStyle = ng; cx.beginPath(); cx.arc(q.x, q.y, r * 3.2, 0, 6.283); cx.fill();
+      cx.fillStyle = "rgba(243,214,120," + (0.6 + q.d * 0.4) + ")";
+      cx.beginPath();
+      for (var v = 0; v < 10; v++) {
+        var sr = v % 2 ? r * 0.42 : r, sa = -1.5708 + v * 0.62832;
+        cx[v ? "lineTo" : "moveTo"](q.x + Math.cos(sa) * sr, q.y + Math.sin(sa) * sr);
+      }
+      cx.closePath(); cx.fill();
     });
     var pr = R * 0.13 * (1 + 0.06 * Math.sin(t * 2));
     var cg = cx.createRadialGradient(ox, oy, 0, ox, oy, pr * 3.2);
